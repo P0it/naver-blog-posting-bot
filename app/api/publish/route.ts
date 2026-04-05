@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAccessToken } from "@/lib/oauth";
-import { publishToBlog } from "@/lib/naver";
+import { publishViaBrowser } from "@/lib/publisher";
 
 export async function POST(request: NextRequest) {
   try {
-    const { title, htmlContent } = await request.json();
+    const { title, htmlContent, photos } = await request.json();
 
     if (!title || !htmlContent) {
       return NextResponse.json(
@@ -13,15 +12,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const token = await getAccessToken();
-    if (!token) {
-      return NextResponse.json(
-        { error: "네이버 로그인이 필요합니다.", needAuth: true },
-        { status: 401 }
-      );
-    }
+    const result = await publishViaBrowser({
+      title,
+      htmlContent,
+      photos: photos || [],
+      headless: false, // Show browser so user can review
+    });
 
-    const result = await publishToBlog(token, title, htmlContent);
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : "발행 오류";

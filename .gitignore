@@ -45,6 +45,9 @@ yarn-error.log*
 public/uploads/*
 !public/uploads/.gitkeep
 
+# playwright
+.playwright-data/
+
 # vercel
 .vercel
 

@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { getNaverAuthUrl } from "@/lib/oauth";
+import { openLoginBrowser } from "@/lib/publisher";
 
-export async function GET() {
+export async function POST() {
   try {
-    const authUrl = getNaverAuthUrl();
-    return NextResponse.redirect(authUrl);
+    const result = await openLoginBrowser();
+    return NextResponse.json(result);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "인증 오류";
+    const message = error instanceof Error ? error.message : "로그인 오류";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

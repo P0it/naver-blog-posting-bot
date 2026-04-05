@@ -50,24 +50,3 @@ function stripHtml(str: string): string {
   return str.replace(/<[^>]*>/g, "");
 }
 
-export async function publishToBlog(
-  token: string,
-  title: string,
-  content: string
-): Promise<{ postUrl: string }> {
-  const res = await fetch("https://openapi.naver.com/blog/writePost.json", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({ title, contents: content }),
-  });
-
-  if (!res.ok) {
-    const error = await res.text();
-    throw new Error(`블로그 발행 실패: ${res.status} - ${error}`);
-  }
-
-  return res.json();
-}
